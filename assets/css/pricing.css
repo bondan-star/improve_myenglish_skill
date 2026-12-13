@@ -1,0 +1,206 @@
+/* Pricing Section Styles */
+.pricing-hero {
+    text-align: center;
+    padding: var(--spacing-12) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Animation for Engagement */
+.floating-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.float-icon {
+    position: absolute;
+    font-size: 3rem;
+    color: var(--primary-200);
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+}
+
+[data-theme="dark"] .float-icon {
+    color: var(--primary-800);
+    opacity: 0.2;
+}
+
+.float-icon:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.float-icon:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    animation-delay: 1s;
+    font-size: 2.5rem;
+}
+
+.float-icon:nth-child(3) {
+    bottom: 15%;
+    left: 20%;
+    animation-delay: 2s;
+    font-size: 3.5rem;
+}
+
+.float-icon:nth-child(4) {
+    bottom: 25%;
+    right: 10%;
+    animation-delay: 3s;
+    font-size: 2rem;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+/* Pulse Animation for Special Package */
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(99, 102, 241, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+}
+
+/* Pricing Grid */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-8);
+    align-items: center;
+    /* Center cards vertically so the big one stands out */
+    padding: var(--spacing-8) 0;
+}
+
+.pricing-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-8);
+    text-align: center;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+
+
+/* Special Package Styling */
+.pricing-card.popular {
+    transform: translateY(-4px);
+    border: 2px solid var(--primary-500);
+    z-index: 2;
+    background: linear-gradient(to bottom, var(--bg-card), rgba(99, 102, 241, 0.05));
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+}
+
+.pricing-card.popular:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(99, 102, 241, 0.2);
+}
+
+.popular-badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-600);
+    color: white;
+    padding: 4px 16px;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.5);
+}
+
+/* Price Typography */
+.price-tag {
+    margin: var(--spacing-6) 0;
+    color: var(--text-primary);
+}
+
+.price-currency {
+    font-size: var(--font-size-xl);
+    vertical-align: top;
+    color: var(--text-secondary);
+}
+
+.price-amount {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-600) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.price-period {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-lg);
+}
+
+/* Features List */
+.pricing-features {
+    text-align: left;
+    margin: var(--spacing-8) 0;
+    list-style: none;
+    padding: 0;
+}
+
+.pricing-features li {
+    margin-bottom: var(--spacing-3);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.pricing-features i.fa-check {
+    color: var(--success-500);
+    background: var(--success-500)20;
+    /* Low opacity bg */
+    padding: 4px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+}
+
+.pricing-features i.fa-times {
+    color: var(--text-tertiary);
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pricing-card.popular {
+        transform: scale(1);
+    }
+
+    .pricing-card.popular:hover {
+        transform: translateY(-10px);
+    }
+}

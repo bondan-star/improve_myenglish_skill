@@ -1,0 +1,263 @@
+/* Audio Match Game Styles - Refined to Match Screenshot & Quiz Layout */
+
+.audio-game-container {
+    margin: 0 auto;
+    width: 100%;
+}
+
+.audio-match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 540px;
+    margin: 20px auto;
+}
+
+.match-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.match-item {
+    background: var(--bg-card);
+    border: 2px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+    position: relative;
+    user-select: none;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    /* For shine effect */
+}
+
+/* Shine effect on hover - Premium Skewed Style */
+.match-item::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -150% !important;
+    width: 60% !important;
+    height: 100% !important;
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.4) 50%,
+            rgba(255, 255, 255, 0) 100%) !important;
+    transform: skewX(-25deg) !important;
+    transition: none !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    display: block !important;
+}
+
+.match-item:hover::after {
+    left: 150% !important;
+    transition: left 0.7s ease-in-out !important;
+}
+
+.match-item:hover {
+    border-color: rgba(255, 255, 255, 1) !important;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3), 0 4px 0 var(--primary-600);
+    transform: translateY(-2px);
+}
+
+.match-item:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.match-item.selected {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: var(--primary-500);
+    color: var(--primary-600);
+    box-shadow: 0 4px 0 var(--primary-700);
+}
+
+/* Matching Pairs State */
+.match-item.matched {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+.match-item.error {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--error-500);
+    color: var(--error-600);
+    box-shadow: 0 4px 0 var(--error-700);
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Central Audio Button - From Screenshot */
+.audio-main-container {
+    text-align: center;
+    margin: 30px auto 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.audio-main-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 15px rgba(14, 165, 233, 0.3), 0 4px 0 #0369a1;
+    transition: all 0.2s;
+    position: relative;
+}
+
+/* Pulsing effect when playing - Exactly like Quiz */
+.audio-main-btn.playing {
+    animation: quiz-pulse 1.5s ease-in-out infinite;
+    background: var(--primary-500);
+}
+
+@keyframes quiz-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.02);
+        opacity: 0.95;
+    }
+}
+
+.audio-main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.4), 0 4px 0 #0369a1;
+    background: linear-gradient(135deg, #38bdf8, #7dd3fc);
+}
+
+.audio-main-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2), 0 0 0 #0369a1;
+}
+
+/* Wave animation */
+.audio-btn-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+}
+
+.audio-icon {
+    font-size: 1.2rem;
+    color: #0ea5e9;
+}
+
+.waveform {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 20px;
+}
+
+.wave-bar {
+    width: 3px;
+    background: #0ea5e9;
+    border-radius: 2px;
+    height: 8px;
+    transition: height 0.2s ease;
+}
+
+.match-item.playing .wave-bar {
+    animation: wave-bounce 1s ease-in-out infinite;
+}
+
+.match-item.playing .wave-bar:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.match-item.playing .wave-bar:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.match-item.playing .wave-bar:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.match-item.playing .wave-bar:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+@keyframes wave-bounce {
+
+    0%,
+    100% {
+        height: 8px;
+    }
+
+    50% {
+        height: 18px;
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-10px);
+    }
+
+    40% {
+        transform: translateX(10px);
+    }
+
+    60% {
+        transform: translateX(-10px);
+    }
+
+    80% {
+        transform: translateX(10px);
+    }
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] .match-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .match-item:hover {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.4), 0 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .match-item.selected {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+[data-theme="dark"] .audio-main-btn {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 4px 0 #0c4a6e;
+}
+
+[data-theme="dark"] .audio-main-btn:active {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), 0 0 0 #0c4a6e;
+}

@@ -1,0 +1,451 @@
+/**
+ * PERFORMANCE BOOST & SUPER SMOOTH ANIMATIONS
+ * Optimasi performa dan animasi ultra halus untuk seluruh website
+ */
+
+/* ==================== CORE PERFORMANCE OPTIMIZATION ==================== */
+
+/* Hardware Acceleration untuk semua elemen interaktif */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1;
+    font-kerning: normal;
+}
+
+/* GPU Acceleration untuk elemen yang sering beranimasi */
+.card,
+.btn,
+.nav-link,
+.category-card,
+.feature-card,
+.stat-card,
+.vocab-card,
+.grammar-card,
+.quiz-card,
+.game-card,
+.fc-cat-card,
+.modal,
+.toast,
+.dropdown-menu,
+.accordion-content,
+.tab-content,
+.image-zoom img,
+.category-icon,
+.feature-icon,
+.stat-icon,
+.audio-btn,
+.mic-btn,
+.favorite-btn {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-perspective: 1000px;
+    perspective: 1000px;
+    will-change: transform, opacity;
+}
+
+/* ==================== ULTRA SMOOTH TRANSITIONS ==================== */
+
+/* Semua elemen interaktif mendapat transisi yang sangat halus */
+a,
+button,
+input,
+textarea,
+select,
+.clickable,
+[role="button"],
+[tabindex] {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects yang lebih smooth untuk semua link */
+a:not(.btn):not(.nav-link) {
+    position: relative;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:not(.btn):not(.nav-link):hover {
+    color: var(--primary-600);
+}
+
+/* ==================== ICON ANIMATIONS - SUPER SMOOTH ==================== */
+
+/* Semua icon mendapat animasi yang sangat halus */
+i,
+.icon,
+svg,
+.fa,
+.fas,
+.far,
+.fab {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-block;
+}
+
+/* Icon hover effects */
+.btn:hover i,
+.nav-link:hover i,
+.card:hover i,
+a:hover i {
+    transform: scale(1.1);
+}
+
+/* Icon rotation smooth */
+.rotating-icon {
+    animation: smoothRotate 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes smoothRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== CARD INTERACTIONS - PREMIUM FEEL ==================== */
+
+/* Enhanced card hover dengan multiple layers */
+.card,
+.category-card,
+.feature-card,
+.stat-card,
+.vocab-card,
+.grammar-card,
+.quiz-card,
+.game-card,
+.fc-cat-card {
+    transition:
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        background 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Active state untuk tactile feedback */
+.card:active,
+.btn:active,
+.category-card:active,
+.feature-card:active,
+.fc-cat-card:active {
+    transform: scale(0.98) !important;
+    transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ==================== SMOOTH SCROLLING ENHANCEMENTS ==================== */
+
+/* Custom scrollbar yang smooth */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom,
+            var(--primary-400),
+            var(--primary-600));
+    border-radius: 10px;
+    border: 2px solid var(--bg-primary);
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom,
+            var(--primary-500),
+            var(--primary-700));
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom,
+            rgba(99, 102, 241, 0.5),
+            rgba(99, 102, 241, 0.7));
+    border-color: var(--bg-primary);
+}
+
+/* ==================== INPUT & FORM SMOOTHNESS ==================== */
+
+input,
+textarea,
+select {
+    transition:
+        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(99, 102, 241, 0.2);
+}
+
+/* ==================== MODAL & OVERLAY ANIMATIONS ==================== */
+
+.modal,
+.overlay,
+.popup {
+    animation: smoothFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes smoothFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==================== DROPDOWN SMOOTH ANIMATIONS ==================== */
+
+.dropdown-menu,
+.nav-dropdown,
+.select-dropdown {
+    animation: smoothDropdown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top center;
+}
+
+@keyframes smoothDropdown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scaleY(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+/* ==================== LOADING STATES - SMOOTH ==================== */
+
+.loading,
+.spinner,
+.skeleton {
+    animation: smoothPulse 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes smoothPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Skeleton shimmer effect */
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--bg-tertiary) 25%,
+            rgba(255, 255, 255, 0.5) 50%,
+            var(--bg-tertiary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ==================== BADGE & NOTIFICATION ANIMATIONS ==================== */
+
+.badge,
+.notification,
+.alert {
+    animation: badgeAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes badgeAppear {
+    from {
+        opacity: 0;
+        transform: scale(0) rotate(-10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* ==================== IMAGE LOADING OPTIMIZATION ==================== */
+
+img {
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+img[loading="lazy"] {
+    opacity: 0;
+}
+
+img.loaded {
+    opacity: 1;
+}
+
+/* ==================== RESPONSIVE TOUCH OPTIMIZATION ==================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    /* Optimasi untuk perangkat touch */
+    * {
+        -webkit-tap-highlight-color: rgba(99, 102, 241, 0.1);
+    }
+
+    .btn,
+    .card,
+    a {
+        touch-action: manipulation;
+    }
+
+    /* Hapus hover effects di touch devices */
+    .btn:hover,
+    .card:hover,
+    a:hover {
+        transform: none;
+    }
+
+    /* Tambahkan active states yang lebih jelas */
+    .btn:active,
+    .card:active {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+}
+
+/* ==================== REDUCED MOTION SUPPORT ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==================== FOCUS VISIBLE - ACCESSIBILITY ==================== */
+
+*:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+    transition: outline-offset 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ==================== STAGGER ANIMATIONS ==================== */
+
+/* Untuk animasi berurutan yang smooth */
+.stagger-1 {
+    animation-delay: 0.05s;
+}
+
+.stagger-2 {
+    animation-delay: 0.1s;
+}
+
+.stagger-3 {
+    animation-delay: 0.15s;
+}
+
+.stagger-4 {
+    animation-delay: 0.2s;
+}
+
+.stagger-5 {
+    animation-delay: 0.25s;
+}
+
+.stagger-6 {
+    animation-delay: 0.3s;
+}
+
+.stagger-7 {
+    animation-delay: 0.35s;
+}
+
+.stagger-8 {
+    animation-delay: 0.4s;
+}
+
+.stagger-9 {
+    animation-delay: 0.45s;
+}
+
+.stagger-10 {
+    animation-delay: 0.5s;
+}
+
+/* ==================== MICRO-INTERACTIONS ==================== */
+
+/* Button ripple effect */
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+        height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.btn:active::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* ==================== PERFORMANCE HINTS ==================== */
+
+/* Hint browser untuk optimasi rendering */
+.will-animate {
+    will-change: transform, opacity;
+}
+
+.will-animate-complete {
+    will-change: auto;
+}

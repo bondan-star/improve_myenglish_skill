@@ -1,0 +1,527 @@
+/* Robust & Stable Flashcard Layout */
+.fc-game-layout {
+    max-width: 600px;
+    margin: 40px auto;
+    position: relative;
+    text-align: center;
+}
+
+.fc-card-scene {
+    width: 100%;
+    height: 300px;
+    perspective: 1500px;
+    /* Increased perspective for better depth */
+    margin-bottom: 12px;
+}
+
+.flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Ultra-smooth Out Expo transition */
+    transform-style: preserve-3d;
+    cursor: pointer;
+    will-change: transform;
+    transform-origin: center center;
+}
+
+.flashcard:hover {
+    transform: translateY(-12px) rotateX(2deg);
+    /* Subtle 3D tilt on hover */
+}
+
+/* Base flipped state - CRITICAL FIX */
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard.flipped:hover {
+    transform: rotateY(180deg) translateY(-12px) rotateX(2deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    /* GPU Acceleration */
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    /* Slightly rounder */
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    text-align: center;
+    /* Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+}
+
+.flashcard-front {
+    background: linear-gradient(135deg, #4f46e5 0%, #7e22ce 100%);
+    color: white;
+    z-index: 2;
+    transform: rotateY(0deg);
+    /* Explicitly set start rotation */
+}
+
+.flashcard-back {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+    color: #ffffff;
+    transform: rotateY(180deg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.flashcard-back::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    transform: rotate(45deg);
+}
+
+.fc-word {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+}
+
+.fc-pronunciation {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    font-style: italic;
+}
+
+.fc-meaning {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fc-example {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 10px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.fc-label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+}
+
+/* Controls Area */
+.fc-controls-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    /* Gap managed by srs-wrapper */
+}
+
+.flashcard-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.fc-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background: #f1f5f9;
+    color: #4f46e5;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.fc-btn:hover {
+    background: #4f46e5;
+    color: white;
+}
+
+.fc-btn.primary,
+#fc-audio {
+    background: var(--primary-50);
+    color: var(--primary-600);
+}
+
+#fc-audio:hover {
+    background: var(--primary-100);
+}
+
+#fc-audio.playing {
+    background: var(--primary-500);
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+.mic-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    color: #f59e0b;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.mic-btn:hover {
+    border-color: #f59e0b;
+}
+
+.mic-btn.recording {
+    background: #ef4444;
+    color: white;
+    border-color: #ef4444;
+    animation: pulse 1.5s infinite;
+}
+
+/* SRS Buttons */
+.srs-wrapper {
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0;
+    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fc-game-layout.is-flipped .srs-wrapper {
+    height: 100px;
+    margin-bottom: 15px;
+}
+
+.srs-controls {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s;
+}
+
+.fc-game-layout.is-flipped .srs-controls {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.srs-btn {
+    flex: 1;
+    padding: 10px 5px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.srs-btn span {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.btn-again {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-hard {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.btn-good {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.btn-easy {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .flashcard-back {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .fc-meaning {
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .fc-btn {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] #fc-audio {
+    background: #334155;
+    color: #38bdf8;
+}
+
+[data-theme="dark"] #fc-audio:hover {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+[data-theme="dark"] #fc-audio.playing {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+[data-theme="dark"] .mic-btn {
+    background: #334155;
+    border-color: #475569;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/* Category Cards Grid Migrated to category-grid */
+
+/* Progress Bar */
+.fc-progress {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.fc-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.fc-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    transition: width 0.4s ease;
+    border-radius: 10px;
+}
+
+.fc-progress-text {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* XP Notification */
+.xp-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #78350f;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.5);
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.xp-notification.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Speech Feedback */
+.speech-feedback {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.9);
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.speech-feedback.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.speech-feedback.excellent {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.speech-feedback.good {
+    background: #fef9c3;
+    color: #a16207;
+    border: 1px solid #fef08a;
+}
+
+.speech-feedback.try-again {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.speech-result-text {
+    font-style: italic;
+    font-weight: normal;
+    opacity: 0.8;
+}
+
+/* Mic Wave Animation */
+.mic-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 20px;
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.mic-btn.recording .mic-wave {
+    opacity: 1;
+}
+
+.mic-wave span {
+    width: 3px;
+    height: 100%;
+    background: #ef4444;
+    border-radius: 3px;
+    animation: waveAnim 0.5s infinite ease-in-out alternate;
+}
+
+.mic-wave span:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.mic-wave span:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.mic-wave span:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.mic-wave span:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+@keyframes waveAnim {
+    from {
+        height: 20%;
+    }
+
+    to {
+        height: 100%;
+    }
+}
+
+.flip-icon {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    font-size: 1.25rem;
+    opacity: 0.9;
+    animation: bounce 2s infinite;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.flip-icon i {
+    font-size: 1.5rem;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}

@@ -1,0 +1,199 @@
+/* AI Writing Assistant Design System */
+
+.writing-container {
+    padding-bottom: 60px;
+}
+
+.editor-wrapper {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: 20px;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
+}
+
+.editor-wrapper:focus-within {
+    box-shadow: 0 0 0 4px var(--primary-100);
+    border-color: var(--primary-400);
+}
+
+.ai-feedback-panel {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ai-feedback-panel.active {
+    display: flex;
+    animation: slideInRight 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* AI Score Card */
+.ai-score-card {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+    color: white;
+    padding: 24px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.score-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 8px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 2rem;
+    font-weight: 800;
+    position: relative;
+}
+
+.score-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Feedback Categories */
+.feedback-stat {
+    background: var(--bg-secondary);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.stat-bar {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    background: var(--primary-500);
+    transition: width 1s ease-out;
+}
+
+/* Suggestions List */
+.suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.suggestion-item {
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-500);
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.suggestion-item.warning {
+    border-left-color: #f59e0b;
+}
+
+.suggestion-item.error {
+    border-left-color: #ef4444;
+}
+
+.suggestion-item.success {
+    border-left-color: #10b981;
+}
+
+.suggestion-header {
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+}
+
+/* Loading Animation */
+.ai-loading-overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 100;
+    border-radius: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+[data-theme="dark"] .ai-loading-overlay {
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.ai-pulse {
+    width: 60px;
+    height: 60px;
+    background: var(--primary-600);
+    border-radius: 50%;
+    animation: aiPulse 1.5s infinite;
+}
+
+@keyframes aiPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 20px rgba(99, 102, 241, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Highlighted Text Styles */
+mark.writing-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-bottom: 2px solid #ef4444;
+    cursor: help;
+}
+
+mark.writing-suggestion {
+    background: #e0f2fe;
+    color: #0369a1;
+    border-bottom: 2px solid #38bdf8;
+    cursor: help;
+}

@@ -1,0 +1,22 @@
+{
+  "name": "English Learning Pro",
+  "short_name": "EL Pro",
+  "description": "Master English with Grammar, Vocabulary, and AI Writing Assistant.",
+  "start_url": "public/index.php",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "assets/img/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "orientation": "portrait-primary",
+  "categories": [
+    "education",
+    "productivity"
+  ]
+}
